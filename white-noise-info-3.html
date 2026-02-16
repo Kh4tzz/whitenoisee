@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Noise: The Sound of Calm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f5f1e8;
+            --charcoal: #000000;
+            --sage: #8b9d83;
+            --terracotta: #c87b5a;
+            --soft-blue: #a4b8c4;
+            --white: #ffffff;
+            --light-grey: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .noise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' fill='white'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--soft-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--light-grey);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .wave-divider {
+            width: 120px;
+            height: 3px;
+            background: var(--terracotta);
+            margin: 2rem auto;
+            border-radius: 3px;
+            animation: expand 1.5s ease-out;
+        }
+
+        .intro-section {
+            background: #1a1a1a;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(255,255,255,0.03);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            border-left: 4px solid var(--terracotta);
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--light-grey);
+        }
+
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2rem;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(255,255,255,0.02);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.4s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.5s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.6s; }
+        .benefit-card:nth-child(5) { animation-delay: 0.7s; }
+        .benefit-card:nth-child(6) { animation-delay: 0.8s; }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sage), var(--soft-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.05);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .benefit-description {
+            font-size: 0.95rem;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .science-section {
+            background: linear-gradient(135deg, rgba(139, 157, 131, 0.3) 0%, rgba(164, 184, 196, 0.3) 100%);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            color: white;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .science-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .science-section video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .science-section h2,
+        .science-section p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .science-section h2 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .science-section p {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .interactive-demo {
+            background: #1a1a1a;
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255,255,255,0.03);
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .play-button {
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1.5rem 0;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 8px 20px rgba(200, 123, 90, 0.3);
+        }
+
+        .play-button:hover {
+            background: #b36749;
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(200, 123, 90, 0.4);
+        }
+
+        .play-button:active {
+            transform: scale(0.98);
+        }
+
+        .playing {
+            background: var(--sage);
+            box-shadow: 0 8px 20px rgba(139, 157, 131, 0.3);
+        }
+
+        .playing:hover {
+            background: #7a8a74;
+        }
+
+        .volume-control {
+            margin: 1.5rem 0;
+        }
+
+        .volume-slider {
+            width: 100%;
+            max-width: 300px;
+            height: 6px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #b36749;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            cursor: pointer;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expand {
+            from {
+                width: 0;
+            }
+            to {
+                width: 120px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-section,
+            .science-section,
+            .interactive-demo {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1>White Noise</h1>
+            <p class="tagline">The Sound of Calm</p>
+            <div class="wave-divider"></div>
+        </header>
+
+        <section class="intro-section">
+            <p>White noise is a consistent sound that contains all frequencies at equal intensity. Think of it as a gentle, steady hum that masks other sounds—like a waterfall, static, or rainfall—creating a soothing acoustic blanket for your mind.</p>
+        </section>
+
+        <h2>Benefits of White Noise</h2>
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <span class="benefit-icon">😴</span>
+                <div class="benefit-title">Better Sleep</div>
+                <div class="benefit-description">Masks disruptive sounds and creates a consistent audio environment that helps you fall asleep faster and stay asleep longer.</div>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">🧠</span>
+                <div class="benefit-title">Enhanced Focus</div>
+                <div class="benefit-description">Blocks out distracting background noise, helping you concentrate on work, study, or creative tasks.</div>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">👶</span>
+                <div class="benefit-title">Calms Babies</div>
+                <div class="benefit-description">Mimics the sounds babies heard in the womb, providing comfort and helping infants settle down and sleep.</div>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">🎧</span>
+                <div class="benefit-title">Reduces Tinnitus</div>
+                <div class="benefit-description">Provides relief by masking the ringing or buzzing sounds associated with tinnitus.</div>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">🧘</span>
+                <div class="benefit-title">Stress Relief</div>
+                <div class="benefit-description">Creates a peaceful atmosphere that can lower stress levels and promote relaxation throughout the day.</div>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-icon">🏢</span>
+                <div class="benefit-title">Privacy Enhancement</div>
+                <div class="benefit-description">Masks conversations and other sounds, creating privacy in open offices, shared spaces, or therapy rooms.</div>
+            </div>
+        </div>
+
+        <section class="science-section">
+            <video autoplay loop muted playsinline>
+                <source src="animation.mov" type="video/quicktime">
+                <source src="animation.mov" type="video/mp4">
+            </video>
+            <h2>The Science Behind It</h2>
+            <p>White noise works by creating a consistent sound barrier that helps your brain filter out sudden changes in noise. When all frequencies are present at equal levels, your auditory system has a stable baseline to focus on rather than being startled by random sounds.</p>
+            <p>Research shows that white noise can improve sleep quality, enhance concentration, and even boost memory retention in some individuals. It's particularly effective because it activates neural mechanisms that help regulate attention and reduce the brain's response to potentially disruptive environmental sounds.</p>
+        </section>
+
+        <section class="interactive-demo">
+            <h2>Try It Yourself</h2>
+            <p style="color: #999; margin-bottom: 1rem;">Experience white noise right now. Click the button below to play a sample.</p>
+            
+            <button id="playButton" class="play-button">▶ Play White Noise</button>
+            
+            <div class="volume-control">
+                <label for="volume" style="display: block; margin-bottom: 0.5rem; color: #999;">Volume</label>
+                <input type="range" id="volume" class="volume-slider" min="0" max="100" value="50">
+            </div>
+        </section>
+
+        <footer>
+            <p>Discover the calming power of white noise for better sleep, focus, and relaxation.</p>
+        </footer>
+    </div>
+
+    <script>
+        // White noise generator
+        let audioContext;
+        let whiteNoiseNode;
+        let gainNode;
+        let isPlaying = false;
+
+        const playButton = document.getElementById('playButton');
+        const volumeSlider = document.getElementById('volume');
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create white noise buffer
+                const bufferSize = 2 * audioContext.sampleRate;
+                const noiseBuffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                
+                whiteNoiseNode = audioContext.createBufferSource();
+                whiteNoiseNode.buffer = noiseBuffer;
+                whiteNoiseNode.loop = true;
+                
+                gainNode = audioContext.createGain();
+                gainNode.gain.value = volumeSlider.value / 100;
+                
+                whiteNoiseNode.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+            }
+        }
+
+        playButton.addEventListener('click', function() {
+            if (!isPlaying) {
+                initAudio();
+                whiteNoiseNode.start();
+                isPlaying = true;
+                playButton.textContent = '⏸ Pause White Noise';
+                playButton.classList.add('playing');
+            } else {
+                whiteNoiseNode.stop();
+                whiteNoiseNode = null;
+                audioContext = null;
+                isPlaying = false;
+                playButton.textContent = '▶ Play White Noise';
+                playButton.classList.remove('playing');
+            }
+        });
+
+        volumeSlider.addEventListener('input', function() {
+            if (gainNode) {
+                gainNode.gain.value = this.value / 100;
+            }
+        });
+
+        // Card interaction animations
+        const cards = document.querySelectorAll('.benefit-card');
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
